@@ -1,6 +1,5 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 
-import { Place } from '../place.model';
 import { PlacesService } from '../places.service';
 
 import { PlacesComponent } from '../places.component';
@@ -16,7 +15,8 @@ import { PlacesContainerComponent } from '../places-container/places-container.c
 export class UserPlacesComponent implements OnInit {
   private placesService = inject(PlacesService);
 
-  places = signal<Place[] | undefined>(undefined);
+  // places = signal<Place[] | undefined>(undefined);
+  places = this.placesService.loadedUserPlaces;
 
   isFetching = signal(false);
   error = signal('');
@@ -26,9 +26,9 @@ export class UserPlacesComponent implements OnInit {
   ngOnInit() {
     this.isFetching.set(true);
     const subscription = this.placesService.loadUserPlaces().subscribe({
-      next: (places) => {
-        this.places.set(places);
-      },
+      // next: (places) => {
+      //   this.places.set(places);
+      // },
       error: (error: Error) => {
         this.error.set(error.message);
       },
