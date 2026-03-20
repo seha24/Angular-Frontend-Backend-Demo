@@ -28,7 +28,7 @@ export class AvailablePlacesComponent implements OnInit {
       .get<{ places: Place[] }>('http://localhost:3000/places')
       .pipe(
         map((resData) => resData.places),
-        catchError((errorObj, observable) => {
+        catchError((errorObj, prevObs) => {
           console.log(errorObj);
 
           return throwError(() => {
@@ -53,5 +53,15 @@ export class AvailablePlacesComponent implements OnInit {
     this.destroyRef.onDestroy(() => {
       subscription.unsubscribe();
     });
+  }
+
+  onSelectPlace(selectedplace: Place) {
+    const subscription = this.httpClient
+      .put('http://localhost:3000/user-places', {
+        placeId: selectedplace.id,
+      })
+      .subscribe({
+        next: (resData) => console.log(resData),
+      });
   }
 }

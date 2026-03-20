@@ -21,7 +21,7 @@ app.use((req, res, next) => {
 app.get("/places", async (req, res) => {
   await new Promise((resolve) => setTimeout(resolve, 3000));
 
-  return res.status(500).json(); // for simulating Error use case
+  // return res.status(500).json(); // for simulating Error use case
 
   const fileContent = await fs.readFile("./data/places.json");
 
