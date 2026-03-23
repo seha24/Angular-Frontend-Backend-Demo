@@ -66,6 +66,8 @@ app.put("/user-places", async (req, res) => {
 });
 
 app.delete("/user-places/:id", async (req, res) => {
+  // return res.status(500).json(); // for simulating Error use case
+
   const placeId = req.params.id;
 
   const userPlacesFileContent = await fs.readFile("./data/user-places.json");
